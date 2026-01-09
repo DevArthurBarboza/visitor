@@ -1,0 +1,17 @@
+<?php
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+
+$subtotal = 1000.00;
+
+$retail = new \Arthur\Visitor\Model\Discount\CustomerGroup('retail', $subtotal);
+$wholesale = new \Arthur\Visitor\Model\Discount\CustomerGroup('wholesale', $subtotal);
+$vip = new \Arthur\Visitor\Model\Discount\CustomerGroup('vip', $subtotal);
+
+echo 'Retail desconto: ' .
+    $retail->accept($objectManager->get(\Arthur\Visitor\Model\Discount\RetailVisitor::class)) . '<br>';
+
+echo 'Wholesale desconto: ' .
+    $wholesale->accept($objectManager->get(\Arthur\Visitor\Model\Discount\WholesaleVisitor::class)) . '<br>';
+
+echo 'VIP desconto: ' .
+    $vip->accept($objectManager->get(\Arthur\Visitor\Model\Discount\VipVisitor::class));
